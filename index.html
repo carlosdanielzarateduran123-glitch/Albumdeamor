@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Princesa Elizabet ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-fondo: #fff0f3;
+            --rosa-claro: #ffccd5;
+            --rosa-fuerte: #ff85a1;
+            --rojo-amor: #ff4d6d;
+            --blanco: #ffffff;
+            --texto: #4a4a4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--rosa-fondo);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Corazones animados de fondo */
+        .heart-bg {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            color: var(--rosa-fuerte);
+            z-index: -1;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) translateX(30px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .album-wrapper {
+            width: 95%;
+            max-width: 1000px;
+            height: 620px;
+            background: var(--blanco);
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(255, 77, 109, 0.3);
+            position: relative;
+            border: 12px solid var(--blanco);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .page {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            padding: 40px;
+            opacity: 0;
+            transform: translateX(100px) scale(0.95);
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            background: var(--blanco);
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            pointer-events: all;
+            z-index: 2;
+        }
+
+        .photo-container {
+            flex: 1.1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .photo-container img {
+            max-width: 100%;
+            max-height: 480px;
+            border-radius: 20px;
+            border: 12px solid #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: rotate(-1.5deg);
+            transition: transform 0.4s ease;
+            object-fit: contain;
+        }
+
+        .photo-container img:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .text-container {
+            flex: 0.9;
+            padding: 20px 40px 110px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: url('https://www.transparenttextures.com/patterns/lined-paper.png');
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--rojo-amor);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .message {
+            color: var(--texto);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            font-style: italic;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .btn, .page-counter {
+            pointer-events: all;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--rosa-fuerte), var(--rojo-amor));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(255, 77, 109, 0.5);
+        }
+
+        .page-counter {
+            background: var(--rosa-fondo);
+            color: var(--rojo-amor);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 2px solid var(--rosa-claro);
+        }
+
+        @media (max-width: 850px) {
+            .album-wrapper {
+                flex-direction: column;
+                height: 90vh;
+                width: 92%;
+                border-radius: 25px;
+            }
+            .page {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .photo-container {
+                flex: 1;
+                padding-bottom: 10px;
+            }
+            .photo-container img {
+                max-height: 220px;
+                border: 8px solid #fff;
+            }
+            .text-container {
+                flex: 1.2;
+                padding: 10px 20px 100px 20px;
+                text-align: center;
+            }
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+            .message {
+                font-size: 0.95rem;
+                line-height: 1.5;
+                text-align: center;
+            }
+            .navigation {
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="album-wrapper">
+        <!-- Página 1: image_0.png -->
+        <div class="page active" id="p1">
+            <div class="photo-container">
+                <img src="image_0.png" alt="Ramo de rosas" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+1'">
+            </div>
+            <div class="text-container">
+                <h2>El Inicio ❤️</h2>
+                <div class="message">
+                    "Elizabet, estas rosas siempre serán las más especiales de mi vida porque fueron las que te entregué aquel 28 de diciembre. Recuerdo los nervios que sentía al pedirte que estuviéramos juntos, pero ver tu sonrisa al recibirlas me dio toda la seguridad que necesitaba. Ese día comenzó nuestra historia y hoy, en nuestro primer San Valentín, me hace muy feliz ver cuánto ha crecido este amor."
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 2: image_1.png -->
+        <div class="page" id="p2">
+            <div class="photo-container">
+                <img src="image_1.png" alt="Corazón con manos" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+2'">
+            </div>
+            <div class="text-container">
+                <h2>Un detalle tuyo...</h2>
+                <div class="message">
+                    "Recuerdo perfectamente cuando me pediste que te mandara una foto así, haciendo un corazón con mis manos. En ese momento me pareció el gesto más tierno y dulce de tu parte, porque me demostraste que valoras hasta los detalles más pequeñitos. Aquí tienes ese corazón, Elizabet, capturado solo para ti. Es el mismo que late con fuerza por ti todos los días desde que empezamos nuestro camino juntos. Te amo muchísimo."
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 3: image_2.png -->
+        <div class="page" id="p3">
+            <div class="photo-container">
+                <img src="image_2.png" alt="Picnic" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+3'">
+            </div>
+            <div class="text-container">
+                <h2>Magia compartida ✨</h2>
+                <div class="message">
+                    "Ese día fue simplemente hermoso y lo guardo como uno de mis tesoros favoritos. Me encantó entregarte a Lumy para que siempre te acompañe y esa lámpara de tulipanes que brilla tanto como tú. Pero lo que más me conmovió fue ver de nuevo en tu mano ese anillo, el mismo de nuestro primer día. Verlo ahí me recordó que cada promesa que te hice sigue más viva que nunca. Eres mi momento favorito del día, siempre."
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 4: image_3.png -->
+        <div class="page" id="p4">
+            <div class="photo-container">
+                <img src="image_3.png" alt="Pintura" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+4'">
+            </div>
+            <div class="text-container">
+                <h2>Nuestros colores 🎨</h2>
+                <div class="message">
+                    "Ese día, mientras nos manchábamos las manos con pintura, no solo estábamos creando un cuadro, estábamos sellando una promesa de complicidad. Me encanta recordar las risas de ese momento y cómo nuestras manos quedaron plasmadas juntas. Gracias por llenar mi vida de colores y por hacer que hasta lo más sencillo se vuelva un recuerdo inolvidable al lado de la niña más linda del mundo."
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 5: image_4.png -->
+        <div class="page" id="p5">
+            <div class="photo-container">
+                <img src="image_4.png" alt="Cartel" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+5'">
+            </div>
+            <div class="text-container">
+                <h2>Mi Princesa ✨</h2>
+                <div class="message">
+                    "Me quedo sin palabras al ver todo lo que haces por mí, Elizabet. Cada detalle y cada pequeño gesto que preparas con tanto cariño me hace sentir el chico más afortunado del mundo. Eres mi princesa, mi niñita tierna, y me encanta lo detallista que eres conmigo; ver cómo cuidas lo nuestro me demuestra que lo que tenemos es lo más puro que existe. Gracias por estar en mi vida; eres mi bendición más grande y lo que más quiero cuidar siempre."
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 6: image_5.png -->
+        <div class="page" id="p6">
+            <div class="photo-container">
+                <img src="image_5.png" alt="Nuevo integrante" onerror="this.src='https://via.placeholder.com/400x500?text=Error+Foto+6'">
+            </div>
+            <div class="text-container">
+                <h2>¡Feliz San Valentín! ❤️</h2>
+                <div class="message">
+                    "Aquí tienes mis regalitos de San Valentín, y con ellos, al nuevo integrante de nuestra familia que te acompañará y cuidará por mí mientras no estoy. No sabes cuánto hubiera querido que estuvieras aquí conmigo hoy y no allá en Cajamarca, porque te extraño muchísimo cada día y te amo con todo mi corazón. Me hace falta tenerte cerca, pero sé que la distancia es solo una prueba de nuestro amor. Prepárate, mi princesa, porque en cuanto regreses te voy a llenar de muchísimos más detalles. ¡Te amo mucho, Elizabet!"
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="navigation">
+            <div class="page-counter" id="counter">1 / 6</div>
+            <button class="btn" onclick="nextPage()">Siguiente Página 💖</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 6;
+
+        function nextPage() {
+            const currentEl = document.getElementById(`p${currentPage}`);
+            currentEl.classList.remove('active');
+            
+            currentPage++;
+            if (currentPage > totalPages) {
+                currentPage = 1;
+            }
+
+            const nextEl = document.getElementById(`p${currentPage}`);
+            nextEl.classList.add('active');
+
+            document.getElementById('counter').innerText = `${currentPage} / ${totalPages}`;
+        }
+
+        // Generador de corazones flotantes
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-bg');
+            const hearts = ['❤️', '💖', '💗', '💕', '💘'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 450);
+    </script>
+</body>
+</html>
